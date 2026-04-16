@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace JDevelop\Exercises\S3RefactorTestable;
 
-final class DatabaseConnection
+final class InMemoryDatabase implements DatabasePort
 {
     /** @var array<string, mixed> */
     private array $records = [];

@@ -7,7 +7,7 @@ namespace JDevelop\Exercises\S3RefactorTestable;
 final class OrderProcessor
 {
     public function __construct(
-        private readonly DatabaseConnection $database,
+        private readonly DatabasePort $database,
         private readonly Clock $clock,
         private readonly Mailer $mailer,
         private readonly Logger $logger,

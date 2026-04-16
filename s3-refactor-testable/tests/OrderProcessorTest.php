@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace JDevelop\Exercises\S3RefactorTestable\Tests;
 
-use JDevelop\Exercises\S3RefactorTestable\DatabaseConnection;
+use JDevelop\Exercises\S3RefactorTestable\InMemoryDatabase;
 use JDevelop\Exercises\S3RefactorTestable\Order;
 use JDevelop\Exercises\S3RefactorTestable\OrderProcessor;
 use JDevelop\Exercises\S3RefactorTestable\Receipt;
@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 
 final class OrderProcessorTest extends TestCase
 {
-    private DatabaseConnection $database;
+    private InMemoryDatabase $database;
     private FakeClock $clock;
     private InMemoryMailer $mailer;
     private InMemoryLogger $logger;
@@ -24,7 +24,7 @@ final class OrderProcessorTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->database = new DatabaseConnection();
+        $this->database = new InMemoryDatabase();
         $this->clock = new FakeClock(1_700_000_000);
         $this->mailer = new InMemoryMailer();
         $this->logger = new InMemoryLogger();
