@@ -8,20 +8,6 @@ use JDevelop\Exercises\S2ReviewTests\UserService;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-/**
- * Atelier 2 : ces 3 tests passent mais sont volontairement pourris.
- * Identifie les anti-patterns et réécris les tests proprement.
- *
- * Anti-pattern 1 (testIt) : nom vague, teste plusieurs comportements
- * dans un seul test, impossible à diagnostiquer quand ça casse.
- *
- * Anti-pattern 2 (testCreate) : assertion fragile (teste un détail
- * d'implémentation au lieu du comportement attendu), nom qui ne
- * dit pas ce qui est vérifié.
- *
- * Anti-pattern 3 (testUserFlow) : setup gigantesque, variables opaques,
- * plusieurs assertions sur des comportements différents, long à lire.
- */
 final class UserServiceTest extends TestCase
 {
     private UserService $service;
@@ -32,58 +18,66 @@ final class UserServiceTest extends TestCase
     }
 
     #[Test]
-    public function testIt(): void
+    public function test_create_returns_a_user_with_the_given_name_and_email(): void
     {
-        $user1 = $this->service->create('Alice', 'alice@example.com');
-        $user2 = $this->service->create('Bob', 'bob@example.com');
+        $user = $this->service->create('Alice', 'alice@example.com');
 
-        $found = $this->service->findByEmail('alice@example.com');
-        $this->assertNotNull($found);
-        $this->assertEquals($user1->id, $found->id);
-
-        $this->service->deactivate($user2->id);
-        $this->assertEquals(1, $this->service->countActive());
-
-        $this->service->create('Charlie', 'charlie@example.com');
-        $this->assertEquals(2, $this->service->countActive());
+        $this->assertSame('Alice', $user->name);
+        $this->assertSame('alice@example.com', $user->email);
     }
 
     #[Test]
-    public function testCreate(): void
+    public function test_create_marks_the_user_as_active_by_default(): void
+    {
+        $user = $this->service->create('Bob', 'bob@example.com');
+
+        $this->assertTrue($user->active);
+    }
+
+    #[Test]
+    public function test_find_by_email_returns_the_user_when_it_exists(): void
+    {
+        $created = $this->service->create('Carol', 'carol@example.com');
+
+        $found = $this->service->findByEmail('carol@example.com');
+
+        $this->assertNotNull($found);
+        $this->assertSame($created->id, $found->id);
+    }
+
+    #[Test]
+    public function test_find_by_email_returns_null_when_the_user_does_not_exist(): void
+    {
+        $found = $this->service->findByEmail('nobody@example.com');
+
+        $this->assertNull($found);
+    }
+
+    #[Test]
+    public function test_deactivate_marks_the_user_as_inactive(): void
     {
         $user = $this->service->create('Dave', 'dave@example.com');
 
-        $this->assertTrue($user->id > 0);
+        $this->service->deactivate($user->id);
+
+        $found = $this->service->findByEmail('dave@example.com');
+        $this->assertNotNull($found);
+        $this->assertFalse($found->active);
     }
 
     #[Test]
-    public function testUserFlow(): void
+    public function test_count_active_excludes_deactivated_users(): void
     {
-        $u1 = $this->service->create('U1', 'u1@x.com');
-        $u2 = $this->service->create('U2', 'u2@x.com');
-        $u3 = $this->service->create('U3', 'u3@x.com');
-        $u4 = $this->service->create('U4', 'u4@x.com');
-        $u5 = $this->service->create('U5', 'u5@x.com');
+        $alice = $this->service->create('Alice', 'alice@example.com');
+        $this->service->create('Bob', 'bob@example.com');
+        $this->service->deactivate($alice->id);
 
-        $this->assertEquals(5, $this->service->countActive());
+        $this->assertSame(1, $this->service->countActive());
+    }
 
-        $this->service->deactivate($u1->id);
-        $this->service->deactivate($u2->id);
-
-        $this->assertEquals(3, $this->service->countActive());
-
-        $found = $this->service->findByEmail('u3@x.com');
-        $this->assertEquals($u3->id, $found->id);
-        $this->assertEquals('U3', $found->name);
-        $this->assertTrue($found->active);
-
-        $this->service->deactivate($u3->id);
-        $found2 = $this->service->findByEmail('u3@x.com');
-        $this->assertFalse($found2->active);
-
-        $this->assertEquals(2, $this->service->countActive());
-
-        $this->assertNotNull($u4);
-        $this->assertNotNull($u5);
+    #[Test]
+    public function test_count_active_is_zero_when_no_users_exist(): void
+    {
+        $this->assertSame(0, $this->service->countActive());
     }
 }
