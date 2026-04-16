@@ -38,8 +38,8 @@ final class OrderProcessor
 
     public function process(Order $order): Receipt
     {
+        $orderNumber = 'ORD-' . time();
         $timestamp = time();
-        $orderNumber = 'ORD-' . $timestamp;
 
         $receipt = new Receipt(
             orderNumber: $orderNumber,

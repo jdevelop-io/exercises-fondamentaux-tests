@@ -83,8 +83,6 @@ final class UserServiceTest extends TestCase
 
         $this->assertEquals(2, $this->service->countActive());
 
-        // Les variables $u4 et $u5 ne servent à rien, c'est volontaire
-        // pour illustrer le setup fourre-tout.
         $this->assertNotNull($u4);
         $this->assertNotNull($u5);
     }
