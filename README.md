@@ -67,7 +67,8 @@ Objectif : refactorer une classe `OrderProcessor` qui fonctionne mais qui est im
 
 Fichiers :
 - `s3-refactor-testable/src/OrderProcessor.php` : le code non testable à refactorer
-- `s3-refactor-testable/src/Order.php`, `Receipt.php`, `DatabaseConnection.php` : classes de support
+- `s3-refactor-testable/src/Order.php`, `Receipt.php` : value objects, déjà propres
+- `s3-refactor-testable/src/DatabaseConnection.php` : fake en mémoire déjà fourni, pas besoin de le toucher
 - `s3-refactor-testable/tests/OrderProcessorTest.php` : ton terrain de jeu après refactoring
 
 Lancer les tests de cet atelier uniquement :
