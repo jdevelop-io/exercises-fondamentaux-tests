@@ -31,7 +31,8 @@
     "psr-4": {
       "JDevelop\\Exercises\\S1Calculator\\Tests\\": "s1-calculator/tests/",
       "JDevelop\\Exercises\\S2ReviewTests\\Tests\\": "s2-review-tests/tests/",
-      "JDevelop\\Exercises\\S3RefactorTestable\\Tests\\": "s3-refactor-testable/tests/"
+      "JDevelop\\Exercises\\S3RefactorTestable\\Tests\\": "s3-refactor-testable/tests/",
+      "JDevelop\\Exercises\\S3RefactorTestable\\Tests\\Doubles\\": "s3-refactor-testable/tests/Doubles/"
     }
   }
 }
